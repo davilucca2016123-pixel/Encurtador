@@ -3,116 +3,165 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mystic Community</title>
+    <title>Escolha um Encurtador - Mystic</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
         body {
-            background-color: #0b0c10; /* Fundo bem escuro */
-            color: #dbdee1;
+            background: radial-gradient(circle at 50% 20%, #1e1230, #0b0515);
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
             padding: 2rem 1rem;
-            min-height: 100vh;
+            color: #e9e2f5;
         }
 
         .container {
+            background: rgba(30, 20, 50, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #4a2d7a;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
             width: 100%;
-            max-width: 800px;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(140, 70, 255, 0.1);
         }
 
-        /* --- HEADER --- */
-        .header {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.5rem;
+        .icon {
+            font-size: 3.5rem;
             margin-bottom: 1rem;
+            display: block;
+            filter: drop-shadow(0 0 15px rgba(170, 90, 255, 0.5));
         }
 
-        .header h1 {
+        h1 {
             font-size: 2rem;
             font-weight: 800;
-            color: #ffffff;
+            background: linear-gradient(135deg, #d9b3ff, #a55eea, #7d3ce8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: #b9a7d9;
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+        }
+
+        .button-group {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
         }
 
-        .header p {
-            font-size: 1rem;
-            color: #949ba4;
-        }
-
-        /* --- CARD PRINCIPAL (Estilo do Print) --- */
-        .main-card {
-            background-color: #1e1f22;
-            border-radius: 16px;
-            padding: 2rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Perfil no topo do card */
-        .profile-section {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #2b2d31;
-        }
-
-        .profile-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00d4ff, #0055ff);
+        .btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            font-weight: bold;
-            color: white;
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+            gap: 12px;
+            width: 100%;
+            padding: 1.2rem;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
         }
 
-        .profile-info h2 {
-            font-size: 1.8rem;
-            color: #ffffff;
-            margin-bottom: 0.2rem;
+        .btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Botão EncurtaNet */
+        .btn-encurtanet {
+            background: linear-gradient(135deg, #7d3ce8, #5a1ba8);
+            box-shadow: 0 8px 25px rgba(125, 60, 232, 0.4);
+            border-color: #9a5eff;
+        }
+
+        .btn-encurtanet:hover {
+            background: linear-gradient(135deg, #9a5eff, #7d3ce8);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(125, 60, 232, 0.6);
+        }
+
+        /* Botão Vertise */
+        .btn-vertise {
+            background: linear-gradient(135deg, #00d4ff, #0055ff);
+            box-shadow: 0 8px 25px rgba(0, 150, 255, 0.4);
+            border-color: #00f0ff;
+        }
+
+        .btn-vertise:hover {
+            background: linear-gradient(135deg, #00f0ff, #00d4ff);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 150, 255, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            margin-top: 2.5rem;
+            font-size: 0.85rem;
+            color: #5a4a72;
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
         }
 
-        .profile-stats {
-            font-size: 0.9rem;
-            color: #b5bac1;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .status-dot {
-            width: 10px;
-            height: 10px;
+        .footer span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
             background-color: #23a55a;
             border-radius: 50%;
-            display: inline-block;
         }
+    </style>
+</head>
+<body>
 
-        /* --- SEÇÃO DE BOTÕES (Estilo Discord) --- */
-        .actions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
+    <div class="container">
+        <span class="icon">🔗</span>
+        <h1>Escolha um Encurtador</h1>
+        <p>Selecione abaixo por onde deseja passar para acessar o link de destino final.</p>
+
+        <div class="button-group">
+            <!-- Botão EncurtaNet -->
+            <button class="btn btn-encurtanet" onclick="window.open('https://4br.me/sl9CP2l0DP', '_blank')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+                Passar pelo EncurtaNet
+            </button>
+
+            <!-- Botão Vertise -->
+            <button class="btn btn-vertise" onclick="window.open('https://link-target.net/11144979/OqODJoO9NEBV', '_blank')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                Passar pelo Link Vertise
+            </button>
+        </div>
+
+        <div class="footer">
+            <span></span> Ambiente Seguro e Verificado
+        </div>
+    </div>
+
+</body>
+</html>
