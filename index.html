@@ -10,10 +10,14 @@
         h1 { color: #d9b3ff; margin-bottom: 1rem; }
         p { color: #b9a7d9; margin-bottom: 1.5rem; font-size: 0.95rem; }
         
+        /* Botão de Gerar Key */
         button.btn-gerar { width: 100%; padding: 1rem; border-radius: 10px; background: #7d3ce8; color: #fff; font-weight: bold; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.2s; }
         button.btn-gerar:hover:not(:disabled) { background: #9a5eff; }
+        
+        /* Quando a key é gerada, o botão fica com a key */
         button.btn-gerar.sucesso { background: #5fdb7a; color: #000; cursor: default; }
         
+        /* Botão de Ir para o Site */
         .btn-voltar { display: none; width: 100%; padding: 1rem; margin-top: 1.5rem; border-radius: 10px; background: #00d4ff; color: #000; font-weight: 900; font-size: 1.1rem; text-decoration: none; box-sizing: border-box; transition: 0.2s; box-shadow: 0 0 15px rgba(0, 212, 255, 0.4); }
         .btn-voltar:hover { background: #00e6ff; transform: scale(1.02); }
     </style>
@@ -22,41 +26,23 @@
 
     <div class="box">
         <h1>🔑 Gerar Key</h1>
-        <p>Para gerar sua key, você precisa passar pelo nosso verificador de segurança.</p>
+        <p>Clique no botão abaixo para gerar sua chave de acesso.</p>
         
-        <!-- Botão que redireciona pro encurtador -->
-        <button id="btnGerar" class="btn-gerar" onclick="irParaEncurtador()">Passar pelo Encurtador</button>
+        <!-- O botão que vai se transformar na key -->
+        <button id="btnGerar" class="btn-gerar" onclick="gerarKey()">Gerar Minha Key</button>
 
-        <!-- Botão que aparece no final -->
+        <!-- MUDE AQUI PARA O LINK DO SEU SITE -->
         <a href="SEU_LINK_DO_SITE_PRINCIPAL_AQUI" id="btnIrParaSite" class="btn-voltar">Ir para o Site ➔</a>
     </div>
 
     <script>
-        // ⚠️ COLOQUE O LINK DO SEU ENCURTADOR AQUI (aquele que leva de volta ao gerador com ?sucesso=true)
-        const LINK_ENCURTADOR = "COLE_O_LINK_DO_ENCURTADOR_AQUI"; 
-        
-        // ⚠️ COLOQUE O LINK DO SEU APPS SCRIPT AQUI
+        // COLOQUE O SEU LINK /EXEC DO APPS SCRIPT AQUI
         const API_URL = "SEU_LINK_DO_APPS_SCRIPT_AQUI";
 
-        // Verifica se a URL tem "?sucesso=true" (isso significa que a pessoa voltou do encurtador)
-        const urlParams = new URLSearchParams(window.location.search);
-        const sucesso = urlParams.get('sucesso');
-
-        if (sucesso === 'true') {
-            // Se voltou do encurtador, gera a key automaticamente
+        async function gerarKey() {
             const btn = document.getElementById('btnGerar');
             btn.textContent = "Gerando...";
             btn.disabled = true;
-            gerarKeyAPI();
-        }
-
-        function irParaEncurtador() {
-            // Abre o encurtador na mesma aba
-            window.location.href = LINK_ENCURTADOR;
-        }
-
-        async function gerarKeyAPI() {
-            const btn = document.getElementById('btnGerar');
 
             try {
                 const response = await fetch(API_URL, {
@@ -67,13 +53,14 @@
                 const data = await response.json();
 
                 if (data.ok) {
+                    // Muda o botão para mostrar a key
                     btn.textContent = "✅ " + data.key;
                     btn.classList.add('sucesso');
                     
                     // Copia automaticamente
                     navigator.clipboard.writeText(data.key);
                     
-                    // Mostra o botão de ir pro site
+                    // Mostra o botão azul de ir pro site
                     document.getElementById('btnIrParaSite').style.display = 'block';
                 } else {
                     btn.textContent = "Erro. Tente novamente.";
