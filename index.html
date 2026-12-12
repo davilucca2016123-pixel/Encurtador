@@ -5,144 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escolha um Encurtador - Mystic</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-
-        body {
-            background: radial-gradient(circle at 50% 20%, #1e1230, #0b0515);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1rem;
-            color: #e9e2f5;
-        }
-
-        .container {
-            background: rgba(30, 20, 50, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid #4a2d7a;
-            border-radius: 24px;
-            padding: 3rem 2.5rem;
-            width: 100%;
-            max-width: 600px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(140, 70, 255, 0.1);
-        }
-
-        .icon {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            display: block;
-            filter: drop-shadow(0 0 15px rgba(170, 90, 255, 0.5));
-        }
-
-        h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, #d9b3ff, #a55eea, #7d3ce8);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 0.5rem;
-        }
-
-        p {
-            color: #b9a7d9;
-            font-size: 1.1rem;
-            margin-bottom: 2.5rem;
-            line-height: 1.5;
-        }
-
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            width: 100%;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            padding: 1.3rem;
-            border-radius: 16px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #ffffff;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            cursor: pointer;
-        }
-
-        .btn svg {
-            width: 24px;
-            height: 24px;
-            fill: currentColor;
-        }
-
-        /* Botão Vertise (Azul) */
-        .btn-vertise {
-            background: linear-gradient(135deg, #00d4ff, #0055ff);
-            box-shadow: 0 8px 25px rgba(0, 150, 255, 0.4);
-            border-color: #00f0ff;
-        }
-
-        .btn-vertise:hover {
-            background: linear-gradient(135deg, #00f0ff, #00d4ff);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(0, 150, 255, 0.6);
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .footer {
-            margin-top: 2.5rem;
-            font-size: 0.85rem;
-            color: #5a4a72;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .footer span {
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            background-color: #23a55a;
-            border-radius: 50%;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: radial-gradient(circle at 50% 20%, #1e1230, #0b0515); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; color: #e9e2f5; }
+        .container { background: rgba(30, 20, 50, 0.7); backdrop-filter: blur(12px); border: 1px solid #4a2d7a; border-radius: 24px; padding: 3rem 2.5rem; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
+        h1 { font-size: 2rem; font-weight: 800; color: #d9b3ff; margin-bottom: 0.5rem; }
+        p { color: #b9a7d9; font-size: 1.1rem; margin-bottom: 2.5rem; }
+        .btn-vertise { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 1.3rem; border-radius: 16px; font-size: 1.2rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, #00d4ff, #0055ff); box-shadow: 0 8px 25px rgba(0, 150, 255, 0.4); border: none; cursor: pointer; text-decoration: none; transition: 0.3s; }
+        .btn-vertise:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0, 150, 255, 0.6); }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <span class="icon">🔗</span>
         <h1>Verificação de Segurança</h1>
         <p>Para continuar, você precisa passar pelo nosso encurtador de links.</p>
 
-        <div class="button-group">
-            <!-- Botão Vertise -->
-            <button class="btn btn-vertise" onclick="window.open('https://link-target.net/11144979/OqODJoO9NEBV', '_blank')">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                Passar pelo Link Vertise
-            </button>
-        </div>
-
-        <div class="footer">
-            <span></span> Ambiente Seguro e Verificado
-        </div>
+        <!-- O ONCLICK AQUI VAI SALVAR O BILHETE NO NAVEGADOR -->
+        <a href="https://link-target.net/11144979/OqODJoO9NEBV" onclick="marcarIda()" class="btn-vertise">
+            Passar pelo Link Vertise
+        </a>
     </div>
 
+    <script>
+        function marcarIda() {
+            // Salva uma marcação invisível no navegador
+            sessionStorage.setItem('veioDoEncurtador', 'true');
+        }
+    </script>
 </body>
 </html>
