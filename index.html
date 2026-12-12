@@ -3,34 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escolha um Encurtador - Mystic</title>
+    <title>Verificação - Mystic</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background: radial-gradient(circle at 50% 20%, #1e1230, #0b0515); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; color: #e9e2f5; }
-        .container { background: rgba(30, 20, 50, 0.7); backdrop-filter: blur(12px); border: 1px solid #4a2d7a; border-radius: 24px; padding: 3rem 2.5rem; width: 100%; max-width: 600px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); }
-        h1 { font-size: 2rem; font-weight: 800; color: #d9b3ff; margin-bottom: 0.5rem; }
-        p { color: #b9a7d9; font-size: 1.1rem; margin-bottom: 2.5rem; }
-        .btn-vertise { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 1.3rem; border-radius: 16px; font-size: 1.2rem; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, #00d4ff, #0055ff); box-shadow: 0 8px 25px rgba(0, 150, 255, 0.4); border: none; cursor: pointer; text-decoration: none; transition: 0.3s; }
-        .btn-vertise:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0, 150, 255, 0.6); }
+        body { background: radial-gradient(circle at 50% 20%, #1e1230, #0b0515); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 1rem; }
+        .container { background: rgba(30, 20, 50, 0.8); border: 1px solid #4a2d7a; border-radius: 24px; padding: 3rem 2rem; max-width: 400px; width: 100%; text-align: center; color: #fff; }
+        h1 { color: #d9b3ff; margin-bottom: 1rem; }
+        p { color: #b9a7d9; margin-bottom: 2rem; }
+        .btn { display: block; width: 100%; padding: 1.2rem; border-radius: 12px; background: linear-gradient(135deg, #00d4ff, #0055ff); color: #fff; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: 0.2s; }
+        .btn:hover { transform: scale(1.02); }
     </style>
 </head>
 <body>
-
     <div class="container">
         <h1>Verificação de Segurança</h1>
-        <p>Para continuar, você precisa passar pelo nosso encurtador de links.</p>
-
-        <!-- O ONCLICK AQUI VAI SALVAR O BILHETE NO NAVEGADOR -->
-        <a href="https://link-target.net/11144979/OqODJoO9NEBV" onclick="marcarIda()" class="btn-vertise">
-            Passar pelo Link Vertise
-        </a>
+        <p>Para pegar sua key, passe pelo encurtador abaixo:</p>
+        
+        <!-- LINK DO SEU ENCURTADOR AQUI -->
+        <a href="https://link-target.net/11144979/OqODJoO9NEBV" class="btn">Passar pelo Encurtador</a>
     </div>
-
-    <script>
-        function marcarIda() {
-            // Salva uma marcação invisível no navegador
-            sessionStorage.setItem('veioDoEncurtador', 'true');
-        }
-    </script>
 </body>
 </html>
